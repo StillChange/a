@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đấu Trường Logic — Quà Giáng Sinh 2026</title>
+  <meta name="description" content="Chọn đúng mã quyển Quà Giáng Sinh 2026 của Đấu Trường Logic để chấm điểm và góp ý.">
+  <meta name="theme-color" content="#101a2e">
+  <link rel="stylesheet" href="giangsinh.css">
+</head>
+<body>
+  <main class="gs-shell">
+    <header class="gs-hero">
+      <p class="gs-eyebrow">QUÀ SUY NGẪM GIÁNG SINH</p>
+      <h1><span>CHÚC MỪNG</span> <span>GIÁNG SINH!!</span></h1>
+      <p class="gs-subtitle">Bạn vừa chơi quyển nào? Chọn đúng mã in ở trang cuối sách nhé.</p>
+    </header>
+
+    <nav class="gs-hub" id="gs-hub" aria-label="Danh sách 8 quyển"></nav>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.GIANGSINH_CONFIG;
+      var hub = document.getElementById("gs-hub");
+      if (!cfg || !hub) return;
+      var levels = [["c1p1", "c1p2"], ["c2p1", "c2p2"], ["c3p1", "c3p2"], ["c4p1", "c4p2"]];
+      hub.innerHTML = levels.map(function (slugs) {
+        return (
+          "<h2>" + cfg.booklets[slugs[0]].level + "</h2>" +
+          '<div class="gs-hub-row">' +
+          slugs.map(function (slug) {
+            var b = cfg.booklets[slug];
+            return (
+              '<a class="gs-hub-card" href="' + slug + '/">' +
+                '<span class="gs-hub-code">' + b.code + "</span>" +
+                '<span class="gs-hub-games"><span>' + b.games.join("</span><span>") + "</span></span>" +
+              "</a>"
+            );
+          }).join("") +
+          "</div>"
+        );
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
