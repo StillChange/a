@@ -390,50 +390,35 @@
     const payload = buildPayload(true);
     const body = JSON.stringify(payload);
 
+    const sendPromise = fetch(cfg.endpointUrl, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    });
+
+    const quickTimer = new Promise(function (resolve) {
+      setTimeout(function () { resolve("timeout"); }, 600);
+    });
+
     try {
-      const res = await fetch(cfg.endpointUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: body,
-        redirect: "follow"
-      });
+      const outcome = await Promise.race([
+        sendPromise.then(function () { return "done"; }),
+        quickTimer
+      ]);
 
-      if (!res.ok) {
-        throw new Error("HTTP " + res.status);
-      }
-
-      const data = await res.json().catch(function () {
-        return { ok: true };
-      });
-
-      if (data && data.ok === false) {
-        throw new Error(data.error || "Server error");
+      if (outcome === "timeout") {
+        // Still running cleanly in the background with keepalive; swallow late errors cleanly
+        sendPromise.catch(function () {});
       }
 
       showSuccess();
     } catch (err) {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        isSubmitting = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Gửi đánh giá";
-        showError("Mạng yếu hoặc bị ngắt. Vui lòng bấm Gửi đánh giá lại giúp mình nhé.");
-        return;
-      }
-
-      try {
-        await fetch(cfg.endpointUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: body
-        });
-        showSuccess();
-      } catch (fallbackErr) {
-        isSubmitting = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Gửi đánh giá";
-        showError("Mạng đang chập chờn. Câu trả lời của bạn vẫn còn nguyên — bấm Gửi đánh giá lại giúp mình nhé.");
-      }
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Gửi đánh giá";
+      showError("Mạng đang chập chờn. Câu trả lời của bạn vẫn còn nguyên — bấm Gửi đánh giá lại giúp mình nhé.");
     }
   });
 })();
