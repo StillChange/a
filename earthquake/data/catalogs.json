@@ -1,0 +1,370 @@
+{
+  "format": "QG01",
+  "builtAtUtc": "2026-12-27T14:55:19.952498+00:00",
+  "presets": [
+    {
+      "id": "modern",
+      "name": "Modern Scientific",
+      "subtitle": "1977\u20132025 \u00b7 Global CMT \u00b7 Mw \u2265 6.0 \u00b7 All depths",
+      "catalogId": "cmt",
+      "minYear": 1977,
+      "maxYear": 2025,
+      "minMag": 6.0,
+      "maxDepth": null,
+      "includeSupplementary": false,
+      "includeExtension": false,
+      "spreadMetric": "m6_500",
+      "spreadWindowLabel": "Annual \u00b7 N=50"
+    },
+    {
+      "id": "balanced",
+      "name": "Balanced Historical",
+      "subtitle": "1964\u20132022 \u00b7 ISC-GEM v13 \u00b7 Mw \u2265 6.5 \u00b7 Shallow <60 km",
+      "catalogId": "isc-gem",
+      "minYear": 1964,
+      "maxYear": 2022,
+      "minMag": 6.5,
+      "maxDepth": 60,
+      "includeSupplementary": false,
+      "includeExtension": false,
+      "spreadMetric": "m65_5yr_500",
+      "spreadWindowLabel": "5-yr window \u00b7 N=50"
+    },
+    {
+      "id": "century",
+      "name": "Century Overview",
+      "subtitle": "1918\u20132022 \u00b7 ISC-GEM v13 \u00b7 Mw \u2265 7.0 \u00b7 Shallow <60 km",
+      "catalogId": "isc-gem",
+      "minYear": 1918,
+      "maxYear": 2022,
+      "minMag": 7.0,
+      "maxDepth": 60,
+      "includeSupplementary": false,
+      "includeExtension": true,
+      "spreadMetric": "m70_10yr_500",
+      "spreadWindowLabel": "10-yr window \u00b7 N=40"
+    },
+    {
+      "id": "explore-all",
+      "name": "Full Explorer (USGS)",
+      "subtitle": "1900\u20132026 \u00b7 USGS ComCat \u00b7 All tiers down to M0",
+      "catalogId": "usgs",
+      "minYear": 1900,
+      "maxYear": 2026,
+      "minMag": 5.0,
+      "maxDepth": null,
+      "includeSupplementary": true,
+      "includeExtension": true,
+      "spreadMetric": "m5_500",
+      "spreadWindowLabel": "Annual \u00b7 N=100"
+    }
+  ],
+  "catalogs": [
+    {
+      "id": "cmt",
+      "name": "Global CMT",
+      "shortName": "Global CMT",
+      "role": "scientific-primary",
+      "description": "Primary modern scientific catalog (1976\u2013Aug 2026) with true seismic moment (Mw) and fault-slip mechanics.",
+      "license": "Credit Global CMT Project (Dziewonski et al., 1981; Ekstrom et al., 2012). Verify terms before raw redistribution.",
+      "fairCutoff": {
+        "minYear": 1977,
+        "maxYear": 2025,
+        "minMag": 6.0,
+        "maxDepth": null
+      },
+      "partialYears": [
+        1962,
+        1976,
+        2026
+      ],
+      "hasFaultTypes": true,
+      "total": 71931,
+      "minYear": 1962,
+      "maxYear": 2026,
+      "statsFile": "data/cmt/stats.json",
+      "majorMetaFile": "data/cmt/major-meta.json",
+      "tiers": [
+        {
+          "id": "all",
+          "label": "All Global CMT",
+          "minMag": -10.0,
+          "maxMag": null,
+          "count": 71931,
+          "bytes": 1798283,
+          "file": "data/cmt/tier-all.bin"
+        }
+      ],
+      "densityGrid": null
+    },
+    {
+      "id": "isc-gem",
+      "name": "ISC-GEM v13.0",
+      "shortName": "ISC-GEM v13",
+      "role": "scientific-primary",
+      "description": "Gold-standard historical catalog (1904\u20132022) with re-evaluated locations and uniform Moment Magnitude (Mw). Includes optional supplementary tier.",
+      "license": "ISC & GEM Foundation \u00b7 CC BY-SA 3.0 (DOI: 10.31905/D808B825).",
+      "fairCutoff": {
+        "minYear": 1964,
+        "maxYear": 2022,
+        "minMag": 6.5,
+        "maxDepth": 60
+      },
+      "partialYears": [],
+      "hasFaultTypes": true,
+      "total": 81130,
+      "minYear": 1904,
+      "maxYear": 2022,
+      "statsFile": "data/isc-gem/stats.json",
+      "majorMetaFile": "data/isc-gem/major-meta.json",
+      "tiers": [
+        {
+          "id": "all",
+          "label": "All ISC-GEM v13",
+          "minMag": -10.0,
+          "maxMag": null,
+          "count": 81130,
+          "bytes": 2028258,
+          "file": "data/isc-gem/tier-all.bin"
+        }
+      ],
+      "densityGrid": null
+    },
+    {
+      "id": "gem",
+      "name": "GEM Global Homogenised",
+      "shortName": "GEM Global",
+      "role": "exploration",
+      "description": "Broad homogenized catalog (1904\u20132024, 495k rows). Note: applies a ~+0.05 hazard magnitude adjustment; prefer ISC-GEM/CMT for strict rate comparisons.",
+      "license": "Bayliss & Pagani (2026) \u00b7 CC BY-SA 4.0.",
+      "fairCutoff": {
+        "minYear": 1977,
+        "maxYear": 2024,
+        "minMag": 5.5,
+        "maxDepth": null
+      },
+      "partialYears": [],
+      "hasFaultTypes": true,
+      "total": 495044,
+      "minYear": 1904,
+      "maxYear": 2024,
+      "statsFile": "data/gem/stats.json",
+      "majorMetaFile": "data/gem/major-meta.json",
+      "tiers": [
+        {
+          "id": "m5",
+          "label": "M \u2265 5.0",
+          "minMag": 5.0,
+          "maxMag": null,
+          "count": 127977,
+          "bytes": 3199433,
+          "file": "data/gem/tier-m5.bin"
+        },
+        {
+          "id": "m4",
+          "label": "M 4.0 \u2013 4.9",
+          "minMag": 4.0,
+          "maxMag": 5.0,
+          "count": 367067,
+          "bytes": 9176683,
+          "file": "data/gem/tier-m4.bin"
+        }
+      ],
+      "densityGrid": null
+    },
+    {
+      "id": "usgs",
+      "name": "USGS ComCat (All)",
+      "shortName": "USGS All",
+      "role": "exploration",
+      "description": "Full USGS catalog (1900\u2013Dec 2026, 4.8M quakes down to M0). Includes tiered binaries for M2.5+ and a global density grid for <M2.5. Mixed scales & US-weighted below M4.5.",
+      "license": "USGS ANSS ComCat (Public Domain / credit contributing networks).",
+      "fairCutoff": {
+        "minYear": 1977,
+        "maxYear": 2025,
+        "minMag": 5.5,
+        "maxDepth": null
+      },
+      "partialYears": [
+        2026
+      ],
+      "hasFaultTypes": false,
+      "total": 4638100,
+      "minYear": 1900,
+      "maxYear": 2026,
+      "statsFile": "data/usgs/stats.json",
+      "majorMetaFile": "data/usgs/major-meta.json",
+      "tiers": [
+        {
+          "id": "m5",
+          "label": "M \u2265 5.0",
+          "minMag": 5.0,
+          "maxMag": null,
+          "count": 107341,
+          "bytes": 2683533,
+          "file": "data/usgs/tier-m5.bin"
+        },
+        {
+          "id": "m4",
+          "label": "M 4.0 \u2013 4.9",
+          "minMag": 4.0,
+          "maxMag": 5.0,
+          "count": 446306,
+          "bytes": 11157658,
+          "file": "data/usgs/tier-m4.bin"
+        },
+        {
+          "id": "m3",
+          "label": "M 3.0 \u2013 3.9",
+          "minMag": 3.0,
+          "maxMag": 4.0,
+          "count": 243466,
+          "bytes": 6086658,
+          "file": "data/usgs/tier-m3.bin"
+        },
+        {
+          "id": "m25",
+          "label": "M 2.5 \u2013 2.9",
+          "minMag": 2.5,
+          "maxMag": 3.0,
+          "count": 272748,
+          "bytes": 6818708,
+          "file": "data/usgs/tier-m25.bin"
+        }
+      ],
+      "densityGrid": {
+        "file": "data/usgs/density-sub25.json",
+        "count": 3568239,
+        "bytes": 122707,
+        "cellDeg": 2
+      }
+    },
+    {
+      "id": "isc-ehb",
+      "name": "ISC-EHB (Precision Depths)",
+      "shortName": "ISC-EHB",
+      "role": "depth-validation",
+      "description": "Relocated hypocenters (1964\u20132021, 208k) for sharp 3D depth & subduction geometry. Publisher cautions against completeness-dependent rate trends.",
+      "license": "ISC-EHB (credit ISC; verify redistribution terms).",
+      "fairCutoff": {
+        "minYear": 1964,
+        "maxYear": 2021,
+        "minMag": 5.5,
+        "maxDepth": null
+      },
+      "partialYears": [],
+      "hasFaultTypes": false,
+      "total": 207584,
+      "minYear": 1964,
+      "maxYear": 2021,
+      "statsFile": "data/isc-ehb/stats.json",
+      "majorMetaFile": "data/isc-ehb/major-meta.json",
+      "tiers": [
+        {
+          "id": "m5",
+          "label": "M \u2265 5.0",
+          "minMag": 5.0,
+          "maxMag": null,
+          "count": 73940,
+          "bytes": 1848508,
+          "file": "data/isc-ehb/tier-m5.bin"
+        },
+        {
+          "id": "sub5",
+          "label": "M < 5.0",
+          "minMag": -10.0,
+          "maxMag": 5.0,
+          "count": 133644,
+          "bytes": 3341108,
+          "file": "data/isc-ehb/tier-sub5.bin"
+        }
+      ],
+      "densityGrid": null
+    },
+    {
+      "id": "ghec",
+      "name": "GEM Historical (1008\u20131903)",
+      "shortName": "GHEC Pre-1900",
+      "role": "historical",
+      "description": "Science-vetted pre-instrumental major earthquakes (1008\u20131903, 825 events). Historical documentation is uneven across regions.",
+      "license": "GEM Foundation \u00b7 CC BY-SA 3.0 (Albini et al., 2013).",
+      "fairCutoff": {
+        "minYear": 1008,
+        "maxYear": 1903,
+        "minMag": 7.0,
+        "maxDepth": null
+      },
+      "partialYears": [],
+      "hasFaultTypes": false,
+      "total": 825,
+      "minYear": 1008,
+      "maxYear": 1903,
+      "statsFile": "data/ghec/stats.json",
+      "majorMetaFile": "data/ghec/major-meta.json",
+      "tiers": [
+        {
+          "id": "all",
+          "label": "All Historical (1008\u20131903)",
+          "minMag": -10.0,
+          "maxMag": null,
+          "count": 825,
+          "bytes": 20633,
+          "file": "data/ghec/tier-all.bin"
+        }
+      ],
+      "densityGrid": null
+    },
+    {
+      "id": "noaa",
+      "name": "NOAA Significant (2150 BCE\u20132026)",
+      "shortName": "NOAA Archive",
+      "role": "historical",
+      "description": "Long historical archive (6,700 events). Selection depends partly on human casualties, damage, and tsunamis \u2014 not for unbiased rate analysis.",
+      "license": "NOAA NCEI / WDS (DOI: 10.7289/V5TD9V7K).",
+      "fairCutoff": {
+        "minYear": 1900,
+        "maxYear": 2025,
+        "minMag": 6.5,
+        "maxDepth": null
+      },
+      "partialYears": [
+        2026
+      ],
+      "hasFaultTypes": false,
+      "total": 6637,
+      "minYear": -2150,
+      "maxYear": 2026,
+      "statsFile": "data/noaa/stats.json",
+      "majorMetaFile": "data/noaa/major-meta.json",
+      "tiers": [
+        {
+          "id": "all",
+          "label": "All NOAA Significant",
+          "minMag": -10.0,
+          "maxMag": null,
+          "count": 6637,
+          "bytes": 165933,
+          "file": "data/noaa/tier-all.bin"
+        }
+      ],
+      "densityGrid": null
+    }
+  ],
+  "context": {
+    "plates": {
+      "file": "data/context/plate-boundaries.geojson",
+      "count": 241,
+      "bytes": 133679
+    },
+    "faults": {
+      "file": "data/context/active-faults.geojson",
+      "count": 16195,
+      "bytes": 2541581
+    },
+    "volcanoes": {
+      "file": "data/context/volcanoes.geojson",
+      "count": 1206,
+      "bytes": 294953
+    }
+  }
+}
