@@ -61,7 +61,8 @@
     .author { margin: 0 0 12px; font-size: 15px; }
     .files { display: flex; gap: 8px; margin-top: auto; }
     .files div { flex: 1; max-width: 50%; text-align: center; }
-    .files a { display: block; padding: 10px 4px; border-radius: 10px; background: #2f4f45; color: #fff; font-weight: 600; text-decoration: none; }
+    .files a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 4px; border-radius: 10px; background: #2f4f45; color: #fff; font-weight: 600; text-decoration: none; }
+    .files svg { flex: none; width: 16px; height: 16px; }
     .files a:hover { background: #1d352d; }
     .size { display: block; min-height: 20px; margin-top: 4px; color: #5b665f; font-size: 13px; }
     footer { margin-top: 56px; }
@@ -77,8 +78,8 @@
   <main>
     <h1>Tủ sách Cơ Đốc</h1>
     <div class="help">
-      <p><strong>PDF:</strong> để in, hoặc đọc trên máy tính, iPad. File thường nặng hơn.</p>
-      <p><strong>epub:</strong> đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ.</p>
+      <p><strong>PDF:</strong> để in, hoặc đọc trên máy tính, iPad. File thường nặng hơn, không chỉnh được cỡ chữ và phông chữ.</p>
+      <p><strong>epub:</strong> đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ và phông chữ.</p>
       <details>
         <summary>Cách mở file epub</summary>
         <ul>
@@ -117,6 +118,7 @@
       a.href = format + "/" + encodeURIComponent(book[format]);
       a.setAttribute("download", "");
       a.setAttribute("aria-label", "Tải " + a.textContent + ": " + book.vi);
+      a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>');
       box.append(a, el("span", "size", book[format + "Size"]));
       return box;
     }
