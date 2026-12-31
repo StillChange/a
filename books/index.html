@@ -33,7 +33,7 @@
       font: 400 16px/1.6 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    main, footer { width: min(1080px, 100% - 48px); margin-inline: auto; }
+    main { width: min(1080px, 100% - 48px); margin-inline: auto; padding-bottom: 72px; }
     a { color: var(--ribbon); text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--ribbon); outline-offset: 3px; border-radius: 4px; }
 
@@ -56,27 +56,12 @@
     .format { display: grid; grid-template-columns: 64px 1fr; padding: 0 0 14px; }
     dt { font-weight: 600; }
     dd { margin: 0; }
-    details { padding-left: 64px; scroll-margin-top: 96px; }
+    details { padding-left: 64px; scroll-margin-top: 24px; }
     summary { width: fit-content; padding: 4px 0; color: var(--ribbon); font-weight: 600; cursor: pointer; }
     details ul { margin: 6px 0 0; padding: 0; list-style: none; }
     details li { padding: 6px 0; }
     .quiet { color: var(--muted); font-size: 14px; white-space: nowrap; }
 
-    /* Tìm kiếm luôn ở trên cùng khi cuộn */
-    .search { position: sticky; top: 0; z-index: 2; margin-inline: -20px; padding: 12px 20px; background: var(--wall); }
-    .search input {
-      width: 100%;
-      padding: 14px 2px;
-      border: 0;
-      border-bottom: 2px solid var(--ink);
-      border-radius: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 18px;
-    }
-    .search input::placeholder { color: var(--muted); opacity: 1; }
-    .search input:focus { outline: none; border-bottom-color: var(--ribbon); box-shadow: 0 1px 0 var(--ribbon); }
     .message { margin: 32px 0; font-size: 18px; }
 
     /* Kệ sách: mỗi hàng bìa đứng trên một tấm kệ */
@@ -161,14 +146,12 @@
     }
     .toast a { margin-left: 10px; color: #fff; font-weight: 600; }
 
-    footer { padding: 72px 0 48px; }
-
     @media (max-width: 900px) {
       .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       :root { --gap: 20px; }
-      main, footer { width: calc(100% - 40px); }
+      main { width: calc(100% - 40px); }
       .intro { grid-template-columns: minmax(0, 1fr); padding: 44px 0 20px; }
       h1 { max-width: none; }
       .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); padding-top: 20px; }
@@ -200,27 +183,19 @@
         </details>
       </div>
     </header>
-    <div class="search" id="search-bar">
-      <input id="search" type="search" placeholder="Tìm tên sách hoặc tác giả" aria-label="Tìm tên sách hoặc tác giả" autocomplete="off">
-    </div>
     <p class="message" id="message" role="status" hidden></p>
     <ul class="shelves" id="shelves"></ul>
   </main>
-  <footer><a href="../">Trang chủ</a></footer>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="books.js"></script>
   <script>
     const books = window.BOOKS || [];
     const shelves = document.getElementById("shelves");
     const message = document.getElementById("message");
-    const search = document.getElementById("search");
     const toast = document.getElementById("toast");
     const guide = document.getElementById("mo-epub");
     const icon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
     let toastTimer;
-
-    // Bỏ dấu để gõ "cau nguyen" vẫn tìm ra "Cầu nguyện".
-    const plain = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
     function el(tag, className, text) {
       const node = document.createElement(tag);
@@ -269,7 +244,7 @@
       return stand;
     }
 
-    const cards = books.map((book) => {
+    books.forEach((book) => {
       const li = el("li", "book");
       const files = el("div", "files");
       ["pdf", "epub"].forEach((f) => { if (book[f]) files.append(fileButton(book, f)); });
@@ -277,24 +252,12 @@
       if (book.en) { const en = el("p", "en", book.en); en.lang = "en"; li.append(en); }
       li.append(el("p", "author", book.author), files);
       shelves.append(li);
-      return { li, text: plain([book.en, book.vi, book.author].join(" ")) };
     });
 
-    function filter() {
-      const words = plain(search.value).split(/\s+/).filter(Boolean);
-      let found = false;
-      cards.forEach((c) => {
-        const match = words.every((w) => c.text.includes(w));
-        c.li.hidden = !match;
-        found = found || match;
-      });
-      message.hidden = found;
-      message.textContent = found ? "" : books.length ? "Không tìm thấy sách. Thử một từ khác trong tên sách hoặc tên tác giả." : "Sách sẽ sớm được cập nhật.";
+    if (!books.length) {
+      message.textContent = "Sách sẽ sớm được cập nhật.";
+      message.hidden = false;
     }
-
-    document.getElementById("search-bar").hidden = !books.length;
-    search.addEventListener("input", filter);
-    filter();
   </script>
 </body>
 </html>
