@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tủ sách Cơ Đốc | Dam Viet Thanh</title>
-  <meta name="description" content="Tủ sách Cơ Đốc tiếng Việt, tải miễn phí định dạng PDF và epub.">
+  <meta name="description" content="Tủ sách Cơ Đốc tiếng Việt, tải miễn phí định dạng PDF và EPUB.">
   <meta name="theme-color" content="#f7f6f1">
   <link rel="canonical" href="https://damthanh.com/books/">
   <style>
@@ -79,9 +79,9 @@
     <h1>Tủ sách Cơ Đốc</h1>
     <div class="help">
       <p><strong>PDF:</strong> để in, hoặc đọc trên máy tính, iPad. File thường nặng hơn, không chỉnh được cỡ chữ và phông chữ.</p>
-      <p><strong>epub:</strong> đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ và phông chữ.</p>
+      <p><strong>EPUB:</strong> đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ và phông chữ.</p>
       <details>
-        <summary>Cách mở file epub</summary>
+        <summary>Cách mở file EPUB</summary>
         <ul>
           <li><strong>Android:</strong> cài <a href="https://play.google.com/store/apps/details?id=org.readera" target="_blank" rel="noopener">ReadEra</a> (miễn phí, không quảng cáo), rồi mở file vừa tải về.</li>
           <li><strong>iPhone, iPad:</strong> mở bằng ứng dụng <a href="https://apps.apple.com/us/app/apple-books/id364709193" target="_blank" rel="noopener">Sách</a> (Apple Books) có sẵn trên máy, hoặc dùng <a href="https://apps.apple.com/us/app/id1669188337" target="_blank" rel="noopener">ReadEra</a>.</li>
@@ -114,7 +114,7 @@
 
     function fileButton(book, format) {
       const box = el("div");
-      const a = el("a", "", format === "pdf" ? "PDF" : "epub");
+      const a = el("a", "", format === "pdf" ? "PDF" : "EPUB");
       a.href = format + "/" + encodeURIComponent(book[format]);
       a.setAttribute("download", "");
       a.setAttribute("aria-label", "Tải " + a.textContent + ": " + book.vi);
