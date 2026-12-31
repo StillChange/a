@@ -22,25 +22,29 @@
     h1 { margin: 0 0 28px; text-align: center; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .options a {
-      display: grid;
-      place-items: center;
-      min-height: 84px;
-      padding: 16px;
+      display: block;
+      padding: 18px;
       border: 1px solid #c9d1ca;
       border-radius: 14px;
       background: #fff;
       color: #2f4f45;
-      font-size: 17px;
-      font-weight: 600;
-      text-align: center;
       text-decoration: none;
-      transition: background-color .15s ease, border-color .15s ease;
     }
+    .options strong { display: block; font-size: 17px; }
+    .options span { display: block; margin-top: 6px; color: #5b665f; font-size: 15px; line-height: 1.5; }
+    .options a[aria-current] span { color: #dfe8e3; }
+    .hint { margin: 16px 0 0; text-align: center; color: #5b665f; font-size: 15px; }
+    .guide { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: #e9eee9; font-size: 15px; }
+    .guide h2 { margin: 0 0 8px; font-size: 17px; }
+    .guide ul { margin: 0; padding: 0; list-style: none; }
+    .guide li { padding: 5px 0; }
+    .guide a { color: #2f4f45; }
+    .guide a.quiet { color: #5b665f; font-size: 13px; }
     .options a:hover { border-color: #2f4f45; }
     .options a[aria-current] { background: #2f4f45; border-color: #2f4f45; color: #fff; }
     a:focus-visible { outline: 3px solid #7fa596; outline-offset: 3px; }
-    ul { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid #dde2dc; }
-    li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #dde2dc; }
+    #list ul { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid #dde2dc; }
+    #list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #dde2dc; }
     .title { display: block; font-weight: 600; overflow-wrap: anywhere; }
     .author { display: block; color: #5b665f; font-size: 15px; }
     .download { flex: none; padding: 10px 16px; border-radius: 10px; background: #e6ece7; color: #2f4f45; font-weight: 600; text-decoration: none; }
@@ -51,7 +55,6 @@
     @media (max-width: 480px) {
       body { padding-top: 48px; }
       .options { grid-template-columns: 1fr; }
-      .options a { min-height: 64px; }
     }
   </style>
 </head>
@@ -59,9 +62,18 @@
   <main>
     <h1>Tải sách miễn phí</h1>
     <nav class="options" aria-label="Chọn định dạng">
-      <a href="#pdf">Sách Cơ Đốc (PDF)</a>
-      <a href="#epub">Sách Cơ Đốc (epub)</a>
+      <a href="#pdf"><strong>Sách Cơ Đốc (PDF)</strong><span>Hợp để in hoặc đọc trên máy tính, iPad. Trang sách giữ nguyên như bản in. File thường nặng hơn.</span></a>
+      <a href="#epub"><strong>Sách Cơ Đốc (epub)</strong><span>Hợp để đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ. Đọc trên máy tính cũng được, nhưng có thể cần cài ứng dụng.</span></a>
     </nav>
+    <p class="hint">Chưa biết chọn loại nào? Đọc trên điện thoại thì chọn epub, muốn in ra thì chọn PDF.</p>
+    <section class="guide" id="guide" hidden>
+      <h2>Cách mở file epub</h2>
+      <ul>
+        <li><strong>Android:</strong> cài <a href="https://play.google.com/store/apps/details?id=org.readera" target="_blank" rel="noopener">ReadEra</a> (miễn phí, không quảng cáo), rồi mở file vừa tải về.</li>
+        <li><strong>iPhone, iPad:</strong> mở bằng ứng dụng <a href="https://apps.apple.com/us/app/apple-books/id364709193" target="_blank" rel="noopener">Sách</a> (Apple Books) có sẵn trên máy, hoặc dùng <a href="https://apps.apple.com/us/app/id1669188337" target="_blank" rel="noopener">ReadEra</a>.</li>
+        <li><strong>Máy đọc sách:</strong> chép file vào máy đọc sách, hoặc gửi vào thư viện Kindle. <a class="quiet" href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">Send to Kindle</a></li>
+      </ul>
+    </section>
     <div id="list" aria-live="polite"></div>
     <footer><a href="../">Trang chủ</a></footer>
   </main>
@@ -82,6 +94,7 @@
         if (a.hash === "#" + format) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
+      document.getElementById("guide").hidden = format !== "epub";
       list.replaceChildren();
       if (format !== "pdf" && format !== "epub") return;
 
