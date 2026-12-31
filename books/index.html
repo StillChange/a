@@ -3,104 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tủ sách Cơ Đốc | Dam Viet Thanh</title>
-  <meta name="description" content="Tủ sách Cơ Đốc tiếng Việt, tải miễn phí định dạng PDF và EPUB.">
-  <meta name="theme-color" content="#f7f6f1">
+  <title>Top sách Cơ Đốc | Dam Viet Thanh</title>
+  <meta name="description" content="Top sách Cơ Đốc tiếng Việt, tải miễn phí định dạng PDF và EPUB.">
+  <meta name="theme-color" content="#edf0f0">
   <link rel="canonical" href="https://damthanh.com/books/">
   <style>
+    @font-face { font-family: "Literata"; src: url("fonts/literata-latin.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: "Literata"; src: url("fonts/literata-vietnamese.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+    @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-vietnamese-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+    @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-vietnamese-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+    :root {
+      --wall: #edf0f0;
+      --shelf: #c3cbcb;
+      --shelf-edge: #a7b2b2;
+      --ink: #1b2426;
+      --muted: #526063;
+      --ribbon: #a31d34;
+      --gap: 32px;
+    }
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 64px 20px;
-      background: #f7f6f1;
-      color: #202722;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.5;
+      background: var(--wall);
+      color: var(--ink);
+      font: 400 16px/1.6 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 960px; margin: 0 auto; }
-    a { color: #2f4f45; }
-    a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #7fa596; outline-offset: 2px; }
-    h1 { margin: 0 0 20px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.2; }
-    .help { max-width: 620px; margin-bottom: 28px; }
-    .help p { margin: 0 0 4px; }
-    details { margin-top: 10px; }
-    summary { width: fit-content; padding: 6px 0; color: #2f4f45; font-weight: 600; cursor: pointer; }
-    details ul { margin: 4px 0 0; padding: 0; list-style: none; }
-    details li { padding: 5px 0; }
-    .quiet { color: #5b665f; font-size: 13px; }
-    input {
+    main, footer { width: min(1080px, 100% - 48px); margin-inline: auto; }
+    a { color: var(--ribbon); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--ribbon); outline-offset: 3px; border-radius: 4px; }
+
+    /* Đầu trang */
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 24px 64px;
+      align-items: start;
+      padding: 72px 0 40px;
+    }
+    h1 {
+      max-width: 8ch;
+      margin: 0;
+      font: 650 clamp(46px, 7.4vw, 84px)/1.2 "Literata", Georgia, serif;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    dl { margin: 10px 0 0; }
+    .format { display: grid; grid-template-columns: 64px 1fr; padding: 0 0 14px; }
+    dt { font-weight: 600; }
+    dd { margin: 0; }
+    details { padding-left: 64px; scroll-margin-top: 96px; }
+    summary { width: fit-content; padding: 4px 0; color: var(--ribbon); font-weight: 600; cursor: pointer; }
+    details ul { margin: 6px 0 0; padding: 0; list-style: none; }
+    details li { padding: 6px 0; }
+    .quiet { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+    /* Tìm kiếm luôn ở trên cùng khi cuộn */
+    .search { position: sticky; top: 0; z-index: 2; margin-inline: -20px; padding: 12px 20px; background: var(--wall); }
+    .search input {
       width: 100%;
-      padding: 13px 16px;
-      border: 1px solid #aab5ad;
-      border-radius: 12px;
-      background: #fff;
+      padding: 14px 2px;
+      border: 0;
+      border-bottom: 2px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
       color: inherit;
       font: inherit;
-      font-size: 16px;
+      font-size: 18px;
     }
-    input::placeholder { color: #647068; }
-    .count { margin: 12px 0 20px; color: #5b665f; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; margin: 0; padding: 0; list-style: none; }
-    .book { display: flex; flex-direction: column; }
-    [hidden] { display: none !important; }
-    .cover {
+    .search input::placeholder { color: var(--muted); opacity: 1; }
+    .search input:focus { outline: none; border-bottom-color: var(--ribbon); box-shadow: 0 1px 0 var(--ribbon); }
+    .message { margin: 32px 0; font-size: 18px; }
+
+    /* Kệ sách: mỗi hàng bìa đứng trên một tấm kệ */
+    .shelves {
       display: grid;
-      place-items: center;
-      aspect-ratio: 2 / 3;
-      margin-bottom: 12px;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #dfe6e0;
-      box-shadow: 0 1px 2px rgba(32, 39, 34, .18), 0 6px 16px rgba(32, 39, 34, .10);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 52px var(--gap);
+      margin: 0;
+      padding: 28px 0 0;
+      list-style: none;
     }
-    .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .cover span { padding: 12px; color: #2f4f45; font-weight: 600; text-align: center; }
-    .en { margin: 0; color: #5b665f; font-size: 14px; }
-    .vi { margin: 0 0 2px; font-size: 17px; line-height: 1.35; }
-    .author { margin: 4px 0 12px; font-size: 15px; }
-    .files { display: flex; gap: 8px; margin-top: auto; }
-    .files div { flex: 1; max-width: 50%; text-align: center; }
-    .files a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 4px; border-radius: 10px; background: #2f4f45; color: #fff; font-weight: 600; text-decoration: none; }
+    .book { display: flex; flex-direction: column; }
+    .stand {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      aspect-ratio: 5 / 7;
+      margin-bottom: 28px;
+    }
+    .stand::after {
+      content: "";
+      position: absolute;
+      inset: 100% calc(var(--gap) / -2 - 1px) auto;
+      height: 12px;
+      background: var(--shelf);
+      border-bottom: 3px solid var(--shelf-edge);
+    }
+    .volume {
+      position: relative;
+      display: flex;
+      max-width: 88%;
+      max-height: 100%;
+      border-right: 6px solid var(--ribbon);
+      border-radius: 2px 3px 3px 2px;
+      box-shadow: 10px 0 14px -8px rgba(27, 36, 38, .45);
+    }
+    .volume img { display: block; min-width: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .volume.plain {
+      align-items: center;
+      justify-content: center;
+      width: 88%;
+      height: 92%;
+      padding: 16px;
+      background: var(--ink);
+      color: #fff;
+      font: 600 18px/1.35 "Literata", Georgia, serif;
+      text-align: center;
+    }
+    .vi { margin: 0; font: 650 19px/1.35 "Literata", Georgia, serif; text-wrap: pretty; }
+    .en { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .author { margin: 8px 0 16px; font-size: 15px; line-height: 1.45; }
+    .files { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .files a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .files a:hover, .files a.pressed { border-color: var(--ribbon); background: var(--ribbon); color: #fff; }
     .files svg { flex: none; width: 16px; height: 16px; }
-    .files a:hover { background: #1d352d; }
-    .size { display: block; min-height: 20px; margin-top: 4px; color: #5b665f; font-size: 13px; }
-    footer { margin-top: 56px; }
-    @media (max-width: 800px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 560px) {
-      body { padding: 40px 16px; }
-      h1 { font-size: 30px; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+
+    /* Báo khi đang tải */
+    .toast {
+      position: fixed;
+      inset: auto 16px 16px;
+      z-index: 3;
+      width: fit-content;
+      max-width: calc(100% - 32px);
+      margin-inline: auto;
+      padding: 14px 20px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #fff;
     }
+    .toast a { margin-left: 10px; color: #fff; font-weight: 600; }
+
+    footer { padding: 72px 0 48px; }
+
+    @media (max-width: 900px) {
+      .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      :root { --gap: 20px; }
+      main, footer { width: calc(100% - 40px); }
+      .intro { grid-template-columns: minmax(0, 1fr); padding: 44px 0 20px; }
+      h1 { max-width: none; }
+      .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); padding-top: 20px; }
+      .format { grid-template-columns: 58px 1fr; }
+      details { padding-left: 0; }
+      .vi { font-size: 17px; }
+      .files a { font-size: 14px; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Tủ sách Cơ Đốc</h1>
-    <div class="help">
-      <p><strong>PDF:</strong> để in, hoặc đọc trên máy tính, iPad. File thường nặng hơn, không chỉnh được cỡ chữ và phông chữ.</p>
-      <p><strong>EPUB:</strong> đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ và phông chữ.</p>
-      <details>
-        <summary>Cách mở file EPUB</summary>
-        <ul>
-          <li><strong>Android:</strong> cài <a href="https://play.google.com/store/apps/details?id=org.readera" target="_blank" rel="noopener">ReadEra</a> (miễn phí, không quảng cáo), rồi mở file vừa tải về.</li>
-          <li><strong>iPhone, iPad:</strong> mở bằng ứng dụng <a href="https://apps.apple.com/us/app/apple-books/id364709193" target="_blank" rel="noopener">Sách</a> (Apple Books) có sẵn trên máy, hoặc dùng <a href="https://apps.apple.com/us/app/id1669188337" target="_blank" rel="noopener">ReadEra</a>.</li>
-          <li><strong>Máy đọc sách:</strong> chép file vào máy đọc sách, hoặc gửi vào thư viện Kindle. <a class="quiet" href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">Send to Kindle</a></li>
-          <li><strong>Máy tính:</strong> đọc được, nhưng có thể cần cài ứng dụng.</li>
-        </ul>
-      </details>
+    <header class="intro">
+      <h1>Top sách Cơ Đốc</h1>
+      <div>
+        <dl>
+          <div class="format"><dt>PDF</dt><dd>Để in, hoặc đọc trên máy tính, iPad. File thường nặng hơn, không chỉnh được cỡ chữ và phông chữ.</dd></div>
+          <div class="format"><dt>EPUB</dt><dd>Đọc trên điện thoại, máy đọc sách. File nhẹ, chỉnh được cỡ chữ và phông chữ.</dd></div>
+        </dl>
+        <details id="mo-epub">
+          <summary>Cách mở file EPUB</summary>
+          <ul>
+            <li><strong>Android:</strong> cài <a href="https://play.google.com/store/apps/details?id=org.readera" target="_blank" rel="noopener">ReadEra</a> (miễn phí, không quảng cáo), rồi mở file vừa tải về.</li>
+            <li><strong>iPhone, iPad:</strong> mở bằng ứng dụng <a href="https://apps.apple.com/us/app/apple-books/id364709193" target="_blank" rel="noopener">Sách</a> (Apple Books) có sẵn trên máy, hoặc dùng <a href="https://apps.apple.com/us/app/id1669188337" target="_blank" rel="noopener">ReadEra</a>.</li>
+            <li><strong>Máy đọc sách:</strong> chép file vào máy đọc sách, hoặc gửi vào thư viện Kindle. <a class="quiet" href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">Send to Kindle</a></li>
+            <li><strong>Máy tính:</strong> đọc được, nhưng có thể cần cài ứng dụng.</li>
+          </ul>
+        </details>
+      </div>
+    </header>
+    <div class="search" id="search-bar">
+      <input id="search" type="search" placeholder="Tìm tên sách hoặc tác giả" aria-label="Tìm tên sách hoặc tác giả" autocomplete="off">
     </div>
-    <input id="search" type="search" placeholder="Tìm tên sách hoặc tác giả" aria-label="Tìm tên sách hoặc tác giả" autocomplete="off">
-    <p class="count" id="count" role="status"></p>
-    <ul class="grid" id="grid"></ul>
-    <footer><a href="../">Trang chủ</a></footer>
+    <p class="message" id="message" role="status" hidden></p>
+    <ul class="shelves" id="shelves"></ul>
   </main>
+  <footer><a href="../">Trang chủ</a></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="books.js"></script>
   <script>
-    const grid = document.getElementById("grid");
-    const count = document.getElementById("count");
-    const search = document.getElementById("search");
     const books = window.BOOKS || [];
+    const shelves = document.getElementById("shelves");
+    const message = document.getElementById("message");
+    const search = document.getElementById("search");
+    const toast = document.getElementById("toast");
+    const guide = document.getElementById("mo-epub");
+    const icon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
+    let toastTimer;
 
     // Bỏ dấu để gõ "cau nguyen" vẫn tìm ra "Cầu nguyện".
     const plain = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -112,52 +229,70 @@
       return node;
     }
 
+    function announce(link, format) {
+      clearTimeout(toastTimer);
+      document.querySelectorAll(".pressed").forEach((a) => a.classList.remove("pressed"));
+      link.classList.add("pressed");
+      toast.textContent = "Đang tải file " + format + ".";
+      if (format === "EPUB") {
+        const help = el("a", "", "Cách mở file");
+        help.href = "#mo-epub";
+        help.addEventListener("click", () => { guide.open = true; toast.hidden = true; });
+        toast.append(help);
+      }
+      toast.hidden = false;
+      toastTimer = setTimeout(() => { toast.hidden = true; link.classList.remove("pressed"); }, 7000);
+    }
+
     function fileButton(book, format) {
-      const box = el("div");
-      const a = el("a", "", format === "pdf" ? "PDF" : "EPUB");
+      const name = format.toUpperCase();
+      const a = el("a", "", name);
       a.href = format + "/" + encodeURIComponent(book[format]);
       a.setAttribute("download", "");
-      a.setAttribute("aria-label", "Tải " + a.textContent + ": " + book.vi);
-      a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>');
-      box.append(a, el("span", "size", book[format + "Size"]));
-      return box;
+      a.setAttribute("aria-label", "Tải " + name + ": " + book.vi);
+      a.insertAdjacentHTML("afterbegin", icon);
+      a.addEventListener("click", () => announce(a, name));
+      return a;
+    }
+
+    function coverFor(book) {
+      const stand = el("div", "stand");
+      const blank = () => el("div", "volume plain", book.vi);
+      if (!book.cover) { stand.append(blank()); return stand; }
+      const volume = el("div", "volume");
+      const img = el("img");
+      img.alt = "";
+      img.onerror = () => volume.replaceWith(blank());
+      img.src = "covers/" + encodeURIComponent(book.cover);
+      volume.append(img);
+      stand.append(volume);
+      return stand;
     }
 
     const cards = books.map((book) => {
       const li = el("li", "book");
-      const cover = el("div", "cover");
-      const fallback = el("span", "", book.vi);
-      if (book.cover) {
-        const img = el("img");
-        img.src = "covers/" + encodeURIComponent(book.cover);
-        img.alt = "";
-        img.loading = "lazy";
-        img.onerror = () => img.replaceWith(fallback);
-        cover.append(img);
-      } else cover.append(fallback);
-      const en = el("p", "en", book.en);
-      en.lang = "en";
       const files = el("div", "files");
       ["pdf", "epub"].forEach((f) => { if (book[f]) files.append(fileButton(book, f)); });
-      li.append(cover, el("h2", "vi", book.vi), en, el("p", "author", book.author), files);
-      grid.append(li);
+      li.append(coverFor(book), el("h2", "vi", book.vi));
+      if (book.en) { const en = el("p", "en", book.en); en.lang = "en"; li.append(en); }
+      li.append(el("p", "author", book.author), files);
+      shelves.append(li);
       return { li, text: plain([book.en, book.vi, book.author].join(" ")) };
     });
 
     function filter() {
       const words = plain(search.value).split(/\s+/).filter(Boolean);
-      let shown = 0;
+      let found = false;
       cards.forEach((c) => {
         const match = words.every((w) => c.text.includes(w));
         c.li.hidden = !match;
-        if (match) shown++;
+        found = found || match;
       });
-      if (!books.length) count.textContent = "Sách sẽ sớm được cập nhật.";
-      else if (!shown) count.textContent = "Không tìm thấy sách nào. Bạn thử từ khác nhé.";
-      else count.textContent = shown + " cuốn sách";
+      message.hidden = found;
+      message.textContent = found ? "" : books.length ? "Không tìm thấy sách. Thử một từ khác trong tên sách hoặc tên tác giả." : "Sách sẽ sớm được cập nhật.";
     }
 
-    search.hidden = !books.length;
+    document.getElementById("search-bar").hidden = !books.length;
     search.addEventListener("input", filter);
     filter();
   </script>
