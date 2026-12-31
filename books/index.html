@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sách Cơ Đốc Nhân | Dam Viet Thanh</title>
+  <meta name="description" content="Tải sách Cơ Đốc Nhân tiếng Việt, định dạng PDF và epub.">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="canonical" href="https://damthanh.com/books/">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 72px 20px 64px;
+      background: #f7f6f1;
+      color: #202722;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { margin: 0 0 28px; text-align: center; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .options a {
+      display: grid;
+      place-items: center;
+      min-height: 84px;
+      padding: 16px;
+      border: 1px solid #c9d1ca;
+      border-radius: 14px;
+      background: #fff;
+      color: #2f4f45;
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .options a:hover { border-color: #2f4f45; }
+    .options a[aria-current] { background: #2f4f45; border-color: #2f4f45; color: #fff; }
+    a:focus-visible { outline: 3px solid #7fa596; outline-offset: 3px; }
+    ul { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid #dde2dc; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #dde2dc; }
+    .title { display: block; font-weight: 600; overflow-wrap: anywhere; }
+    .author { display: block; color: #5b665f; font-size: 15px; }
+    .download { flex: none; padding: 10px 16px; border-radius: 10px; background: #e6ece7; color: #2f4f45; font-weight: 600; text-decoration: none; }
+    .download:hover { background: #d6e0d9; }
+    .empty { margin: 40px 0 0; text-align: center; color: #5b665f; }
+    footer { margin-top: 48px; text-align: center; }
+    footer a { color: #2f4f45; }
+    @media (max-width: 480px) {
+      body { padding-top: 48px; }
+      .options { grid-template-columns: 1fr; }
+      .options a { min-height: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tải sách miễn phí</h1>
+    <nav class="options" aria-label="Chọn định dạng">
+      <a href="#pdf">Sách Cơ Đốc Nhân (PDF)</a>
+      <a href="#epub">Sách Cơ Đốc Nhân (epub)</a>
+    </nav>
+    <div id="list" aria-live="polite"></div>
+    <footer><a href="../">Trang chủ</a></footer>
+  </main>
+  <script src="books.js"></script>
+  <script>
+    const list = document.getElementById("list");
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function show() {
+      const format = location.hash.slice(1);
+      document.querySelectorAll(".options a").forEach((a) => {
+        if (a.hash === "#" + format) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      list.replaceChildren();
+      if (format !== "pdf" && format !== "epub") return;
+
+      const books = (window.BOOKS || []).filter((b) => b[format]);
+      if (!books.length) {
+        list.append(el("p", "empty", "Sách sẽ sớm được cập nhật."));
+        return;
+      }
+      const ul = el("ul");
+      books.forEach((b) => {
+        const li = el("li");
+        const info = el("div");
+        info.append(el("span", "title", b.title));
+        if (b.author) info.append(el("span", "author", b.author));
+        const a = el("a", "download", "Tải về");
+        a.href = format + "/" + encodeURIComponent(b[format]);
+        a.setAttribute("download", "");
+        a.setAttribute("aria-label", "Tải về " + b.title + " (" + format + ")");
+        li.append(info, a);
+        ul.append(li);
+      });
+      list.append(ul);
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+  </script>
+</body>
+</html>
